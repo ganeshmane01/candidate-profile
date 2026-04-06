@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ candidate.name }} - Resume</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <style>
+        body { background-color: #f4f4f4; font-family: 'Inter', sans-serif; color: #333; }
+        
+        /* Resume Paper Styling */
+        .resume-paper {
+            background: white;
+            width: 210mm; /* A4 Width */
+            min-height: 297mm;
+            padding: 40px;
+            margin: 30px auto;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .header-section { border-bottom: 2px solid #000; padding-bottom: 15px; margin-bottom: 20px; }
+        .section-title { 
+            font-weight: bold; 
+            text-transform: uppercase; 
+            border-bottom: 1px solid #ccc; 
+            margin-top: 20px; 
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        .contact-info span { margin-right: 15px; font-size: 0.9rem; }
+        .project-name { font-weight: bold; color: #000; }
+        .duration { float: right; font-style: italic; color: #666; }
+        
+        /* Print Button Floating */
+        .download-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        /* --- PRINT LOGIC --- */
+        @media print {
+            body { background: white; }
+            .resume-paper { margin: 0; box-shadow: none; width: 100%; padding: 0; }
+            .download-btn, .nav-back { display: none !important; }
+            @page { margin: 1.5cm; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container mt-3 nav-back">
+        <a href="/" class="btn btn-dark btn-sm"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+    </div>
+
+    <div class="download-btn">
+        <button onclick="window.print()" class="btn btn-primary btn-lg rounded-pill shadow">
+            <i class="fas fa-file-pdf"></i> Download PDF / Print
+        </button>
+    </div>
+
+    <div class="resume-paper">
+        <div class="header-section text-center">
+            <h1 class="display-5 fw-bold mb-1">{{ candidate.name }} [cite: 1]</h1>
+            <div class="contact-info">
+                <span><i class="fas fa-envelope"></i> {{ candidate.contact.email }} [cite: 6]</span>
+                <span><i class="fas fa-phone"></i> {{ candidate.contact.phone }} [cite: 7]</span>
+                <span><i class="fas fa-map-marker-alt"></i> {{ candidate.contact.location }} [cite: 8]</span>
+            </div>
+            <div class="mt-2">
+                <span><i class="fab fa-linkedin"></i> {{ candidate.contact.linkedin }} [cite: 8]</span>
+                <span><i class="fab fa-github"></i> {{ candidate.contact.github }} [cite: 9]</span>
+            </div>
+        </div>
+
+        <p class="text-justify mb-4">{{ candidate.summary }} [cite: 2, 3, 5]</p>
+
+        <h5 class="section-title">Work Experience [cite: 10]</h5>
+        {% for exp in candidate.experience %}
+        <div class="mb-3">
+            <span class="duration">{{ exp.duration }} [cite: 13]</span>
+            <div class="fw-bold">{{ exp.company }} [cite: 11]</div>
+            <div class="text-muted italic">{{ exp.role }} [cite: 12]</div>
+            <ul class="mt-1">
+                {% for p in exp.points %}
+                <li>{{ p }} [cite: 14, 15, 16]</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+
+        <h5 class="section-title">Projects [cite: 19]</h5>
+        {% for proj in candidate.projects %}
+        <div class="mb-3">
+            <span class="duration">{{ proj.duration }} [cite: 21, 27]</span>
+            <div class="project-name">{{ proj.name }} [cite: 20, 25]</div>
+            <div class="small text-muted mb-1">Tech: {{ proj.tech }}</div>
+            <ul class="small">
+                {% for p in proj.points %}
+                <li>{{ p }} [cite: 22, 23, 24, 26, 28, 29]</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+
+        <h5 class="section-title">Skills [cite: 30]</h5>
+        <div class="row small">
+            {% for cat, skills in candidate.skills.items() %}
+            <div class="col-6 mb-2">
+                <strong>{{ cat }}:</strong> {{ skills | join(', ') }} [cite: 31, 32, 33, 34, 35, 36, 37, 38, 39]
+            </div>
+            {% endfor %}
+        </div>
+
+        <h5 class="section-title">Education [cite: 17]</h5>
+        {% for edu in candidate.education %}
+        <div class="mb-2 d-flex justify-content-between">
+            <div>
+                <strong>{{ edu.degree }}</strong> [cite: 18]<br>
+                <small>{{ edu.school }}</small> [cite: 18]
+            </div>
+            <div class="text-muted">{{ edu.year }} [cite: 18]</div>
+        </div>
+        {% endfor %}
+
+        <h5 class="section-title">Languages [cite: 43]</h5>
+        <p class="small">English, Hindi, Marathi [cite: 44]</p>
+    </div>
+
+</body>
+</html>
